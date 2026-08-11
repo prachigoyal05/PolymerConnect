@@ -1,5 +1,7 @@
 # Goyal Polymer
 
+[![CI](https://github.com/prachigoyal05/PolymerConnect/actions/workflows/ci.yml/badge.svg)](https://github.com/prachigoyal05/PolymerConnect/actions/workflows/ci.yml)
+
 A production-style B2B platform for a polymer water-tank manufacturer, built to reflect how a real manufacturing business actually sells: no self-serve checkout, no online payments — customers build a quote list, submit a Request for Quote (RFQ), and the sales team negotiates and issues a priced, downloadable PDF quotation before an order is ever created.
 
 ## Stack
@@ -34,7 +36,7 @@ Sales and Admin share one staff dashboard and a work-focused navigation (no publ
 - **No payment gateway.** Real B2B pricing is negotiated offline; a self-serve checkout would misrepresent how this business actually operates.
 - **Price only exists inside a Quotation.** It's never derived from a product field, never shown while browsing, always manually entered by a sales executive after reviewing an RFQ.
 - Role-based access is enforced via custom DRF permission classes; JWT carries a role claim and the frontend auto-refreshes expired access tokens.
-- 21+ backend tests cover the RFQ/Order state machines and permission boundaries (`backend/rfq/tests.py`, `backend/quotations/tests.py`, `backend/orders/tests.py`).
+- 40 backend tests cover the RFQ/Order state machines, permission boundaries, auth (registration/login/JWT role claim), and cart isolation between users (`backend/accounts/tests.py`, `backend/cart/tests.py`, `backend/rfq/tests.py`, `backend/quotations/tests.py`, `backend/orders/tests.py`).
 
 ## Running locally
 
@@ -57,5 +59,5 @@ Requires a `backend/.env` with `SECRET_KEY`, `DEBUG`, `DB_NAME`, `DB_USER`, `DB_
 
 ```
 cd backend
-./venv/Scripts/python.exe manage.py test rfq quotations orders
+./venv/Scripts/python.exe manage.py test accounts cart rfq quotations orders
 ```
