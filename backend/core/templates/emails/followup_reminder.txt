@@ -1,0 +1,7 @@
+Hi {{ note.author.username }},
+
+Follow-up reminder for RFQ #{{ note.rfq.id }} ({{ note.rfq.customer.username }}), due {{ note.follow_up_date }}:
+
+"{{ note.note }}"
+
+- Goyal Polymer

@@ -1,0 +1,8 @@
+Hi {{ rfq.customer.username }},
+
+The status of your RFQ #{{ rfq.id }} has changed to: {{ rfq.status }}.
+{% if note %}
+Note from our team: {{ note }}
+{% endif %}
+
+- Goyal Polymer

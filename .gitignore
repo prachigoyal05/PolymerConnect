@@ -1,0 +1,10 @@
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Just in case — real exclusions live in backend/.gitignore and frontend/.gitignore
+*.pyc
+__pycache__/
+.env

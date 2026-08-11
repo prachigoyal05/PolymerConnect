@@ -1,0 +1,11 @@
+Hi {{ quotation.rfq.customer.username }},
+
+A quotation is ready for your RFQ #{{ quotation.rfq.id }}.
+
+Quotation: v{{ quotation.version }}
+Total: Rs. {{ quotation.total_amount }}
+{% if quotation.valid_until %}Valid until: {{ quotation.valid_until }}{% endif %}
+
+Log in to your account to review and accept or reject this quotation, and download the PDF.
+
+- Goyal Polymer

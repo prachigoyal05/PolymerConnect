@@ -1,0 +1,8 @@
+Hi {{ order.customer.username }},
+
+Your order {{ order.order_number }} status has been updated to: {{ order.status }}.
+{% if order.tracking_info %}
+Tracking info: {{ order.tracking_info }}
+{% endif %}
+
+- Goyal Polymer

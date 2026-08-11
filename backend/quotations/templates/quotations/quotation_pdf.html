@@ -1,0 +1,77 @@
+<html>
+<head>
+<style>
+    body { font-family: Helvetica, sans-serif; font-size: 11px; color: #1e293b; }
+    h1 { color: #1e3a8a; font-size: 20px; margin-bottom: 0; }
+    .subtitle { color: #64748b; margin-top: 2px; }
+    .section { margin-top: 18px; }
+    .section-title { font-weight: bold; color: #1e3a8a; text-transform: uppercase; font-size: 10px; letter-spacing: 1px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+    th, td { border: 1px solid #cbd5e1; padding: 6px 8px; text-align: left; }
+    th { background-color: #eff6ff; color: #1e3a8a; }
+    .right { text-align: right; }
+    .total-row td { font-weight: bold; background-color: #f8fafc; }
+    .meta-table td { border: none; padding: 2px 0; }
+</style>
+</head>
+<body>
+    <h1>Goyal Polymer</h1>
+    <p class="subtitle">Water Storage Solutions</p>
+
+    <div class="section">
+        <table class="meta-table">
+            <tr><td><b>Quotation No.</b></td><td>#{{ quotation.id }} (v{{ quotation.version }})</td></tr>
+            <tr><td><b>Date</b></td><td>{{ quotation.created_at|date:"d M Y" }}</td></tr>
+            {% if quotation.valid_until %}
+            <tr><td><b>Valid Until</b></td><td>{{ quotation.valid_until|date:"d M Y" }}</td></tr>
+            {% endif %}
+            <tr><td><b>Customer</b></td><td>{{ rfq.customer.username }}</td></tr>
+            {% if rfq.company_name %}
+            <tr><td><b>Company</b></td><td>{{ rfq.company_name }}</td></tr>
+            {% endif %}
+            <tr><td><b>Delivery Location</b></td><td>{{ rfq.delivery_location }}</td></tr>
+        </table>
+    </div>
+
+    <div class="section">
+        <p class="section-title">Items</p>
+        <table>
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Capacity</th>
+                    <th class="right">Qty</th>
+                    <th class="right">Unit Price</th>
+                    <th class="right">Line Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in items %}
+                <tr>
+                    <td>{{ item.product.name }}</td>
+                    <td>{{ item.product.capacity|default:"-" }}</td>
+                    <td class="right">{{ item.quantity }}</td>
+                    <td class="right">Rs. {{ item.unit_price }}</td>
+                    <td class="right">Rs. {{ item.line_total }}</td>
+                </tr>
+                {% endfor %}
+                <tr class="total-row">
+                    <td colspan="4" class="right">Total</td>
+                    <td class="right">Rs. {{ quotation.total_amount }}</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    {% if quotation.terms_and_conditions %}
+    <div class="section">
+        <p class="section-title">Terms &amp; Conditions</p>
+        <p>{{ quotation.terms_and_conditions|linebreaks }}</p>
+    </div>
+    {% endif %}
+
+    <div class="section">
+        <p class="subtitle">This is a quotation, not a tax invoice. Final pricing, taxes, and payment terms will be confirmed by our sales team.</p>
+    </div>
+</body>
+</html>

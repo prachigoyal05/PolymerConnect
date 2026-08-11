@@ -1,0 +1,10 @@
+Hi {{ sales_user.username }},
+
+RFQ #{{ rfq.id }} from {{ rfq.customer.username }} ({{ rfq.company_name|default:"no company given" }}) has been assigned to you.
+
+Delivery location: {{ rfq.delivery_location }}
+Items: {{ rfq.items.count }}
+
+Review it in the RFQ queue.
+
+- Goyal Polymer

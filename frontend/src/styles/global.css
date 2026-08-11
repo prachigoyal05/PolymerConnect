@@ -1,0 +1,25 @@
+@import "tailwindcss";
+
+@theme {
+  --font-heading: "Poppins", "Segoe UI", sans-serif;
+  --font-sans: "Inter", "Segoe UI", sans-serif;
+}
+
+body {
+  font-family: var(--font-sans);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading);
+}
+
+/* Soft radial glow — use behind hero headlines on dark backgrounds */
+.hero-glow {
+  background-image: radial-gradient(
+    circle at 30% 20%,
+    rgba(37, 99, 235, 0.35),
+    transparent 60%
+  );
+}

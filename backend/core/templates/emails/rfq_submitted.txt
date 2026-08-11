@@ -1,0 +1,7 @@
+Hi {{ rfq.customer.username }},
+
+We've received your Request for Quote (RFQ #{{ rfq.id }}) for {{ rfq.items.count }} item(s), to be delivered to {{ rfq.delivery_location }}.
+
+Our sales team will review it and get back to you with pricing shortly.
+
+- Goyal Polymer
