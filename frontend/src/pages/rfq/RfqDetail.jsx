@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
+import { motion } from "framer-motion";
 import { getRfqDetail, updateRfqStatus, addRfqNote, assignRfq } from "../../services/rfqService";
 import RfqStatusBadge from "../../components/rfq/RfqStatusBadge";
 import QuotationPanel from "../../components/rfq/QuotationPanel";
@@ -14,6 +15,10 @@ const NEXT_STATUSES = {
   Rejected: ["Closed"],
   Closed: [],
 };
+
+const SECTION_CLASSES = "bg-white border border-slate-200 rounded-2xl p-6 mb-6 shadow-sm";
+const INPUT_CLASSES =
+  "w-full border border-slate-300 rounded-xl p-3 focus:outline-none focus:ring-2 focus:ring-orange-400 focus:border-orange-400 transition";
 
 const RfqDetail = () => {
   const { id } = useParams();
@@ -68,17 +73,19 @@ const RfqDetail = () => {
   };
 
   if (loading || !rfq) {
-    return <div className="max-w-3xl mx-auto px-6 py-16">Loading...</div>;
+    return (
+      <div className="max-w-3xl mx-auto px-6 py-24 text-center text-slate-500">Loading...</div>
+    );
   }
 
   return (
-    <div className="max-w-3xl mx-auto px-6 py-12">
+    <div className="max-w-3xl mx-auto px-6 py-12 md:py-16">
       <div className="flex items-center justify-between mb-6">
         <h1 className="text-2xl font-bold text-slate-900">RFQ #{rfq.id}</h1>
         <RfqStatusBadge status={rfq.status} />
       </div>
 
-      <div className="bg-white border border-slate-200 rounded-2xl p-6 mb-6">
+      <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35 }} className={SECTION_CLASSES}>
         <h2 className="font-semibold text-slate-900 mb-3">Details</h2>
         <dl className="grid grid-cols-2 gap-y-2 text-sm">
           <dt className="text-slate-500">Company</dt>
@@ -94,7 +101,7 @@ const RfqDetail = () => {
               <dt className="text-slate-500">Assigned To</dt>
               <dd>
                 {rfq.assigned_to || (
-                  <button onClick={handleAssignToMe} className="text-blue-900 hover:underline">
+                  <button onClick={handleAssignToMe} className="text-blue-900 font-medium hover:text-orange-600 transition">
                     Assign to me
                   </button>
                 )}
@@ -102,9 +109,9 @@ const RfqDetail = () => {
             </>
           )}
         </dl>
-      </div>
+      </motion.div>
 
-      <div className="bg-white border border-slate-200 rounded-2xl p-6 mb-6">
+      <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35, delay: 0.05 }} className={SECTION_CLASSES}>
         <h2 className="font-semibold text-slate-900 mb-3">Items</h2>
         <ul className="space-y-2 text-sm">
           {rfq.items.map((item) => (
@@ -114,11 +121,11 @@ const RfqDetail = () => {
             </li>
           ))}
         </ul>
-      </div>
+      </motion.div>
 
       <QuotationPanel rfq={rfq} isStaff={isStaff} onRfqChange={load} />
 
-      <div className="bg-white border border-slate-200 rounded-2xl p-6 mb-6">
+      <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35, delay: 0.1 }} className={SECTION_CLASSES}>
         <h2 className="font-semibold text-slate-900 mb-3">Status History</h2>
         <ul className="space-y-2 text-sm">
           {rfq.status_history.map((h) => (
@@ -130,18 +137,18 @@ const RfqDetail = () => {
             </li>
           ))}
         </ul>
-      </div>
+      </motion.div>
 
       {isStaff && (
         <>
-          <div className="bg-white border border-slate-200 rounded-2xl p-6 mb-6">
+          <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35, delay: 0.15 }} className={SECTION_CLASSES}>
             <h2 className="font-semibold text-slate-900 mb-3">Change Status</h2>
             {NEXT_STATUSES[rfq.status]?.length > 0 ? (
               <form onSubmit={handleStatusChange} className="space-y-3">
                 <select
                   value={statusChoice}
                   onChange={(e) => setStatusChoice(e.target.value)}
-                  className="w-full border border-gray-300 rounded-xl p-3"
+                  className={INPUT_CLASSES}
                 >
                   <option value="">Select next status</option>
                   {NEXT_STATUSES[rfq.status].map((s) => (
@@ -154,13 +161,13 @@ const RfqDetail = () => {
                   placeholder="Note (optional)"
                   value={statusNote}
                   onChange={(e) => setStatusNote(e.target.value)}
-                  className="w-full border border-gray-300 rounded-xl p-3"
+                  className={INPUT_CLASSES}
                   rows={2}
                 />
                 {error && <p className="text-red-600 text-sm">{error}</p>}
                 <button
                   type="submit"
-                  className="bg-blue-900 text-white px-6 py-2 rounded-xl hover:bg-blue-800 transition"
+                  className="bg-orange-500 hover:bg-orange-600 text-white px-6 py-2.5 rounded-xl font-semibold transition shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-300 focus-visible:ring-offset-2"
                 >
                   Update Status
                 </button>
@@ -168,9 +175,9 @@ const RfqDetail = () => {
             ) : (
               <p className="text-slate-500 text-sm">This RFQ is closed — no further transitions.</p>
             )}
-          </div>
+          </motion.div>
 
-          <div className="bg-white border border-slate-200 rounded-2xl p-6">
+          <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35, delay: 0.2 }} className={SECTION_CLASSES + " mb-0"}>
             <h2 className="font-semibold text-slate-900 mb-3">Internal Notes</h2>
             <ul className="space-y-3 mb-4">
               {rfq.notes.map((n) => (
@@ -191,16 +198,16 @@ const RfqDetail = () => {
                 placeholder="Add an internal note..."
                 value={newNote}
                 onChange={(e) => setNewNote(e.target.value)}
-                className="flex-1 border border-gray-300 rounded-xl p-3"
+                className={INPUT_CLASSES}
               />
               <button
                 type="submit"
-                className="bg-blue-900 text-white px-4 rounded-xl hover:bg-blue-800 transition"
+                className="bg-blue-900 hover:bg-blue-800 text-white px-5 rounded-xl font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-300 focus-visible:ring-offset-2"
               >
                 Add
               </button>
             </form>
-          </div>
+          </motion.div>
         </>
       )}
     </div>

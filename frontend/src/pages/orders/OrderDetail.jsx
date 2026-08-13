@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
+import { motion } from "framer-motion";
 import {
   getOrderDetail,
   updateOrderPaymentStatus,
@@ -17,6 +18,8 @@ const NEXT_STATUSES = {
 };
 
 const PAYMENT_CHOICES = ["PENDING", "ADVANCE_RECEIVED", "FULL_RECEIVED"];
+
+const SECTION_CLASSES = "bg-white border border-slate-200 rounded-2xl p-6 mb-6 shadow-sm";
 
 const OrderDetail = () => {
   const { id } = useParams();
@@ -60,17 +63,19 @@ const OrderDetail = () => {
   };
 
   if (loading || !order) {
-    return <div className="max-w-3xl mx-auto px-6 py-16">Loading...</div>;
+    return (
+      <div className="max-w-3xl mx-auto px-6 py-24 text-center text-slate-500">Loading...</div>
+    );
   }
 
   return (
-    <div className="max-w-3xl mx-auto px-6 py-12">
+    <div className="max-w-3xl mx-auto px-6 py-12 md:py-16">
       <div className="flex items-center justify-between mb-6">
         <h1 className="text-2xl font-bold text-slate-900">{order.order_number}</h1>
         <RfqStatusBadge status={order.status} />
       </div>
 
-      <div className="bg-white border border-slate-200 rounded-2xl p-6 mb-6">
+      <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35 }} className={SECTION_CLASSES}>
         <dl className="grid grid-cols-2 gap-y-2 text-sm">
           <dt className="text-slate-500">Customer</dt>
           <dd>{order.customer}</dd>
@@ -91,7 +96,7 @@ const OrderDetail = () => {
                 <select
                   value={order.payment_status}
                   onChange={handlePaymentChange}
-                  className="border border-gray-300 rounded-lg p-1 text-sm"
+                  className="border border-slate-300 rounded-lg p-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-orange-400 focus:border-orange-400 transition"
                 >
                   {PAYMENT_CHOICES.map((c) => (
                     <option key={c} value={c}>
@@ -103,9 +108,9 @@ const OrderDetail = () => {
             </>
           )}
         </dl>
-      </div>
+      </motion.div>
 
-      <div className="bg-white border border-slate-200 rounded-2xl p-6 mb-6">
+      <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35, delay: 0.05 }} className={SECTION_CLASSES}>
         <h2 className="font-semibold text-slate-900 mb-3">Status History</h2>
         <ul className="space-y-2 text-sm">
           {order.status_history.map((h) => (
@@ -116,16 +121,16 @@ const OrderDetail = () => {
             </li>
           ))}
         </ul>
-      </div>
+      </motion.div>
 
       {isStaff && NEXT_STATUSES[order.status]?.length > 0 && (
-        <div className="bg-white border border-slate-200 rounded-2xl p-6">
+        <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35, delay: 0.1 }} className={SECTION_CLASSES + " mb-0"}>
           <h2 className="font-semibold text-slate-900 mb-3">Update Status</h2>
           <form onSubmit={handleStatusChange} className="flex gap-3">
             <select
               value={statusChoice}
               onChange={(e) => setStatusChoice(e.target.value)}
-              className="flex-1 border border-gray-300 rounded-xl p-3"
+              className="flex-1 border border-slate-300 rounded-xl p-3 focus:outline-none focus:ring-2 focus:ring-orange-400 focus:border-orange-400 transition"
             >
               <option value="">Select next status</option>
               {NEXT_STATUSES[order.status].map((s) => (
@@ -136,13 +141,13 @@ const OrderDetail = () => {
             </select>
             <button
               type="submit"
-              className="bg-blue-900 text-white px-6 py-2 rounded-xl hover:bg-blue-800 transition"
+              className="bg-orange-500 hover:bg-orange-600 text-white px-6 py-2.5 rounded-xl font-semibold transition shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-300 focus-visible:ring-offset-2"
             >
               Update
             </button>
           </form>
           {error && <p className="text-red-600 text-sm mt-2">{error}</p>}
-        </div>
+        </motion.div>
       )}
     </div>
   );

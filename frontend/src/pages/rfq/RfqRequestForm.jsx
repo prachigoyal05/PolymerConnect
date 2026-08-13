@@ -1,7 +1,11 @@
 import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
+import { motion } from "framer-motion";
 import { useCart } from "../../context/CartContext";
 import { submitRfq } from "../../services/rfqService";
+
+const INPUT_CLASSES =
+  "w-full border border-slate-300 rounded-xl p-3.5 focus:outline-none focus:ring-2 focus:ring-orange-400 focus:border-orange-400 transition";
 
 const RfqRequestForm = () => {
   const { cart, refreshCart } = useCart();
@@ -39,7 +43,7 @@ const RfqRequestForm = () => {
     return (
       <div className="max-w-2xl mx-auto px-6 py-24 text-center">
         <h1 className="text-3xl font-bold text-slate-900 mb-4">Your quote list is empty</h1>
-        <Link to="/products" className="text-blue-900 font-medium hover:underline">
+        <Link to="/products" className="text-blue-900 font-semibold hover:text-orange-600 transition">
           Browse products to add items
         </Link>
       </div>
@@ -47,14 +51,19 @@ const RfqRequestForm = () => {
   }
 
   return (
-    <div className="max-w-2xl mx-auto px-6 py-12">
+    <div className="max-w-2xl mx-auto px-6 py-12 md:py-16">
       <h1 className="text-3xl font-bold text-slate-900 mb-2">Request for Quote</h1>
       <p className="text-slate-600 mb-8">
         Tell us a bit about your requirement. Our sales team will review and get back to you
         with pricing.
       </p>
 
-      <div className="bg-slate-50 border border-slate-200 rounded-2xl p-5 mb-8">
+      <motion.div
+        initial={{ opacity: 0, y: 16 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.4 }}
+        className="bg-slate-50 border border-slate-200 rounded-2xl p-5 mb-8"
+      >
         <h2 className="font-semibold text-slate-900 mb-3">Items in this request</h2>
         <ul className="space-y-2 text-sm text-slate-700">
           {cart.items.map((item) => (
@@ -64,16 +73,22 @@ const RfqRequestForm = () => {
             </li>
           ))}
         </ul>
-      </div>
+      </motion.div>
 
-      <form onSubmit={handleSubmit} className="space-y-4">
+      <motion.form
+        initial={{ opacity: 0, y: 16 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.4, delay: 0.1 }}
+        onSubmit={handleSubmit}
+        className="space-y-4 bg-white border border-slate-200 rounded-2xl p-6 shadow-sm"
+      >
         <input
           type="text"
           name="company_name"
           placeholder="Company Name"
           value={formData.company_name}
           onChange={handleChange}
-          className="w-full border border-gray-300 rounded-xl p-3 focus:outline-none focus:ring-2 focus:ring-blue-900"
+          className={INPUT_CLASSES}
         />
 
         <input
@@ -82,7 +97,7 @@ const RfqRequestForm = () => {
           placeholder="Contact Phone"
           value={formData.contact_phone}
           onChange={handleChange}
-          className="w-full border border-gray-300 rounded-xl p-3 focus:outline-none focus:ring-2 focus:ring-blue-900"
+          className={INPUT_CLASSES}
         />
 
         <input
@@ -92,7 +107,7 @@ const RfqRequestForm = () => {
           value={formData.delivery_location}
           onChange={handleChange}
           required
-          className="w-full border border-gray-300 rounded-xl p-3 focus:outline-none focus:ring-2 focus:ring-blue-900"
+          className={INPUT_CLASSES}
         />
 
         <textarea
@@ -101,7 +116,7 @@ const RfqRequestForm = () => {
           value={formData.additional_requirements}
           onChange={handleChange}
           rows={4}
-          className="w-full border border-gray-300 rounded-xl p-3 focus:outline-none focus:ring-2 focus:ring-blue-900"
+          className={INPUT_CLASSES}
         />
 
         {error && <p className="text-red-600 text-sm">{error}</p>}
@@ -109,11 +124,11 @@ const RfqRequestForm = () => {
         <button
           type="submit"
           disabled={submitting}
-          className="w-full bg-blue-900 text-white py-3 rounded-xl hover:bg-blue-800 transition font-medium disabled:opacity-60"
+          className="w-full bg-orange-500 hover:bg-orange-600 text-white py-3.5 rounded-xl font-semibold transition shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-300 focus-visible:ring-offset-2 disabled:opacity-60"
         >
           {submitting ? "Submitting..." : "Submit Request for Quote"}
         </button>
-      </form>
+      </motion.form>
     </div>
   );
 };

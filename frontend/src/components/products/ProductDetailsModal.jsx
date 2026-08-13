@@ -1,6 +1,16 @@
+import { useEffect } from "react";
+import { createPortal } from "react-dom";
 import { Droplet, FileText, Palette, Tag, Weight, X } from "lucide-react";
 
 const ProductDetailsModal = ({ product, onClose, onAddToQuote, adding }) => {
+  useEffect(() => {
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, []);
+
   if (!product) return null;
 
   const specs = [
@@ -10,25 +20,26 @@ const ProductDetailsModal = ({ product, onClose, onAddToQuote, adding }) => {
     { icon: Palette, label: "Colour", value: product.color },
   ].filter((spec) => spec.value);
 
-  return (
+  return createPortal(
     <div
       className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-6"
       onClick={onClose}
     >
+      <button
+        onClick={onClose}
+        aria-label="Close"
+        className="fixed top-6 right-6 z-[60] text-white/80 hover:text-white bg-black/30 hover:bg-black/50 rounded-full p-1.5 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-300"
+      >
+        <X size={24} />
+      </button>
+
       <div
-        className="bg-white rounded-3xl max-w-3xl w-full overflow-hidden grid md:grid-cols-2"
+        className="bg-white rounded-3xl max-w-3xl w-full max-h-[85vh] overflow-y-auto grid md:grid-cols-2"
         onClick={(e) => e.stopPropagation()}
       >
-        <img src={product.image} alt={product.name} className="w-full h-full object-cover" />
+        <img src={product.image} alt={product.name} className="w-full h-64 md:h-full object-cover" />
 
-        <div className="p-8 relative">
-          <button
-            onClick={onClose}
-            className="absolute top-4 right-4 text-slate-400 hover:text-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-300 rounded-full"
-          >
-            <X size={24} />
-          </button>
-
+        <div className="p-8">
           <p className="text-xs font-semibold uppercase tracking-widest text-blue-900/70">
             {product.category?.name}
           </p>
@@ -74,7 +85,8 @@ const ProductDetailsModal = ({ product, onClose, onAddToQuote, adding }) => {
           )}
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 };
 
