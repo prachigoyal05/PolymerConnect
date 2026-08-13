@@ -22,6 +22,8 @@ import RfqQueue from "./pages/sales/RfqQueue";
 import MyOrders from "./pages/orders/MyOrders";
 import OrderDetail from "./pages/orders/OrderDetail";
 import DashboardRouter from "./pages/DashboardRouter";
+import AllQuotations from "./pages/admin/AllQuotations";
+import ActivityLog from "./pages/admin/ActivityLog";
 
 function App() {
    return (
@@ -57,6 +59,22 @@ function App() {
           <Route path="/orders" element={<ProtectedRoute><MyOrders /></ProtectedRoute>} />
           <Route path="/orders/:id" element={<ProtectedRoute><OrderDetail /></ProtectedRoute>} />
           <Route path="/dashboard" element={<ProtectedRoute><DashboardRouter /></ProtectedRoute>} />
+          <Route
+            path="/quotations"
+            element={
+              <RoleProtectedRoute allowedRoles={["sales_executive", "admin"]}>
+                <AllQuotations />
+              </RoleProtectedRoute>
+            }
+          />
+          <Route
+            path="/activity-log"
+            element={
+              <RoleProtectedRoute allowedRoles={["sales_executive", "admin"]}>
+                <ActivityLog />
+              </RoleProtectedRoute>
+            }
+          />
         </Route>
 
         <Route path="/login" element={<Login />} />

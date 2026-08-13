@@ -2,7 +2,7 @@ from django.core.exceptions import ValidationError
 from django.db import transaction
 from django.http import FileResponse
 from django.shortcuts import get_object_or_404
-from rest_framework import status
+from rest_framework import generics, status
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
@@ -17,7 +17,16 @@ from rfq.views import _get_visible_rfq
 
 from .models import Quotation, QuotationItem
 from .pdf import generate_quotation_pdf
-from .serializers import QuotationCreateSerializer, QuotationSerializer
+from .serializers import QuotationCreateSerializer, QuotationListSerializer, QuotationSerializer
+
+
+class QuotationListAPIView(generics.ListAPIView):
+
+    queryset = Quotation.objects.select_related("rfq", "rfq__customer", "prepared_by").all()
+
+    serializer_class = QuotationListSerializer
+
+    permission_classes = [IsSalesOrAdmin]
 
 
 def _get_visible_quotation(request, pk):

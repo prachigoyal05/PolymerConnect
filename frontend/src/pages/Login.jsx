@@ -38,9 +38,10 @@ const Login = () => {
     localStorage.setItem("access", data.access);
     localStorage.setItem("refresh", data.refresh);
 
-    await Promise.all([refreshCart(), refreshProfile()]);
+    const [, profile] = await Promise.all([refreshCart(), refreshProfile()]);
 
-    navigate("/");
+    const isStaff = profile?.role === "sales_executive" || profile?.role === "admin";
+    navigate(isStaff ? "/dashboard" : "/");
   } catch (err) {
     console.error(err.response?.data || err.message);
     if (err.response?.status === 401) {

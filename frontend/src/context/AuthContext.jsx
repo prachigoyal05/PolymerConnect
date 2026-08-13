@@ -11,14 +11,16 @@ export const AuthProvider = ({ children }) => {
     if (!localStorage.getItem("access")) {
       setProfile(null);
       setLoading(false);
-      return;
+      return null;
     }
     setLoading(true);
     try {
       const response = await api.get("accounts/profile/");
       setProfile(response.data);
+      return response.data;
     } catch {
       setProfile(null);
+      return null;
     } finally {
       setLoading(false);
     }

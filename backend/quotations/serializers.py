@@ -45,6 +45,27 @@ class QuotationSerializer(serializers.ModelSerializer):
         read_only_fields = ("status", "total_amount", "pdf", "version")
 
 
+class QuotationListSerializer(serializers.ModelSerializer):
+    customer = serializers.CharField(source="rfq.customer.username", read_only=True)
+    company_name = serializers.CharField(source="rfq.company_name", read_only=True)
+    prepared_by = serializers.CharField(source="prepared_by.username", read_only=True, default=None)
+
+    class Meta:
+        model = Quotation
+        fields = (
+            "id",
+            "rfq",
+            "customer",
+            "company_name",
+            "version",
+            "prepared_by",
+            "status",
+            "total_amount",
+            "valid_until",
+            "created_at",
+        )
+
+
 class QuotationCreateSerializer(serializers.Serializer):
     valid_until = serializers.DateField(required=False, allow_null=True)
     terms_and_conditions = serializers.CharField(required=False, allow_blank=True, default="")

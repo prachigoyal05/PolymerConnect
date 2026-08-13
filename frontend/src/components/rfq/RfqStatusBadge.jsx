@@ -11,6 +11,11 @@ const STATUS_STYLES = {
   DISPATCHED: "bg-purple-100 text-purple-800",
   DELIVERED: "bg-green-100 text-green-800",
   CANCELLED: "bg-red-100 text-red-800",
+  DRAFT: "bg-slate-100 text-slate-700",
+  SENT: "bg-blue-100 text-blue-800",
+  ACCEPTED: "bg-green-100 text-green-800",
+  REJECTED: "bg-red-100 text-red-800",
+  EXPIRED: "bg-gray-200 text-gray-700",
 };
 
 const RfqStatusBadge = ({ status }) => (

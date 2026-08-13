@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { NavLink, Link } from "react-router-dom";
-import { Menu, ShoppingCart, User, X } from "lucide-react";
+import { ExternalLink, Menu, ShoppingCart, User, X } from "lucide-react";
 import { useCart } from "../../context/CartContext";
 import { useAuth } from "../../context/AuthContext";
 import LogoutButton from "../LogoutButton";
@@ -10,6 +10,10 @@ const roleLabels = {
   sales_executive: "Sales Executive",
   admin: "Admin",
 };
+
+// Product/category management stays in Django admin (see products/admin.py) —
+// this just deep-links there rather than duplicating a CRUD UI in React.
+const DJANGO_ADMIN_PRODUCTS_URL = "http://127.0.0.1:8010/admin/products/product/";
 
 const navLinkClass = ({ isActive }) =>
   `relative py-1 transition ${
@@ -25,6 +29,7 @@ const Navbar = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const isStaff = isLoggedIn && (role === "sales_executive" || role === "admin");
+  const isAdmin = isLoggedIn && role === "admin";
 
   // Staff are using this as an internal work tool — no marketing nav, no cart.
   const navLinks = isStaff
@@ -32,6 +37,8 @@ const Navbar = () => {
         { to: "/dashboard", label: "Dashboard" },
         { to: "/sales/rfqs", label: "RFQ Queue" },
         { to: "/orders", label: "Orders" },
+        { to: "/quotations", label: "Quotations" },
+        { to: "/activity-log", label: "Activity" },
       ]
     : [
         { to: "/", label: "Home" },
@@ -71,7 +78,7 @@ const Navbar = () => {
 
         {/* Navigation (desktop) */}
 
-        <ul className="hidden lg:flex items-center gap-9 font-medium text-slate-700">
+        <ul className="hidden lg:flex items-center gap-7 font-medium text-slate-700">
           {navLinks.map((link) => (
             <li key={link.to}>
               <NavLink to={link.to} className={navLinkClass}>
@@ -79,6 +86,19 @@ const Navbar = () => {
               </NavLink>
             </li>
           ))}
+          {isAdmin && (
+            <li>
+              <a
+                href={DJANGO_ADMIN_PRODUCTS_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-1.5 text-slate-700 hover:text-blue-900 transition"
+              >
+                Manage Products
+                <ExternalLink size={14} />
+              </a>
+            </li>
+          )}
         </ul>
 
         {/* CTA (desktop) */}
@@ -161,6 +181,19 @@ const Navbar = () => {
                 </NavLink>
               </li>
             ))}
+            {isAdmin && (
+              <li>
+                <a
+                  href={DJANGO_ADMIN_PRODUCTS_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-1.5 hover:text-blue-900 transition"
+                >
+                  Manage Products
+                  <ExternalLink size={14} />
+                </a>
+              </li>
+            )}
           </ul>
 
           {isLoggedIn ? (

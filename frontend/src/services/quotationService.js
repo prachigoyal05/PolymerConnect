@@ -1,5 +1,10 @@
 import api from "../api/api";
 
+export const getAllQuotations = async (page = 1) => {
+  const response = await api.get("quotations/", { params: { page } });
+  return response.data;
+};
+
 export const getQuotationsForRfq = async (rfqId) => {
   const response = await api.get(`quotations/rfq/${rfqId}/`);
   return response.data;
