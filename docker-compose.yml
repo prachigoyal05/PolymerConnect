@@ -1,0 +1,48 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: polymerconnect
+      POSTGRES_USER: polymerconnect
+      POSTGRES_PASSWORD: polymerconnect
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U polymerconnect -d polymerconnect"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build: ./backend
+    # SECRET_KEY, DEBUG, CORS_ALLOWED_ORIGINS etc. come from your real
+    # .env — but DB_* below is overridden on purpose: inside the compose
+    # network the database isn't at your usual DB_HOST, it's reachable by
+    # the service name "db".
+    env_file:
+      - ./backend/.env
+    environment:
+      DB_NAME: polymerconnect
+      DB_USER: polymerconnect
+      DB_PASSWORD: polymerconnect
+      DB_HOST: db
+      DB_PORT: "5432"
+      ALLOWED_HOSTS: localhost,127.0.0.1,backend
+    ports:
+      - "8010:8010"
+    volumes:
+      - media_data:/app/media
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+
+volumes:
+  pgdata:
+  media_data:

@@ -80,3 +80,18 @@ jobs:
       - name: Build
         working-directory: frontend
         run: npm run build
+
+  docker:
+    runs-on: ubuntu-latest
+    # Only build images for code that already passed its tests/lint —
+    # no point validating a Dockerfile against broken code.
+    needs: [backend, frontend]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build backend image
+        run: docker build -t polymerconnect-backend:ci ./backend
+
+      - name: Build frontend image
+        run: docker build -t polymerconnect-frontend:ci ./frontend
